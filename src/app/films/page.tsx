@@ -1,149 +1,163 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { Play, Clock, Monitor, Download, Star, ArrowUpRight } from "lucide-react";
-import { movies } from "@/lib/data";
-import { useInView } from "@/hooks/useInView";
+import { Film, Play, Clock, Bell } from "lucide-react";
+import Link from "next/link";
 
 export default function FilmsPage() {
-  const { ref, isInView } = useInView({ threshold: 0.05 });
-
   return (
-    <>
-      {/* Hero */}
-      <section className="relative h-[50vh] min-h-[400px] flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Cinematic Background */}
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1920&q=80')",
+        }}
+      />
+      <div className="absolute inset-0 bg-black/80" />
+
+      {/* Animated Film Grain Overlay */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E")`,
+        }}
+      />
+
+      {/* Animated Glow Circles */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div
+          animate={{
+            scale: [1, 1.3, 1],
+            opacity: [0.08, 0.15, 0.08],
+          }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full"
           style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1920&q=80')",
+            background: "radial-gradient(circle, var(--gold) 0%, transparent 70%)",
+            filter: "blur(80px)",
           }}
         />
-        <div className="absolute inset-0 bg-black/65" />
-        <div className="relative z-10 text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="label-caps mb-4"
+        <motion.div
+          animate={{
+            scale: [1.2, 1, 1.2],
+            opacity: [0.05, 0.12, 0.05],
+          }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full"
+          style={{
+            background: "radial-gradient(circle, var(--gold) 0%, transparent 70%)",
+            filter: "blur(80px)",
+          }}
+        />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 text-center px-4 max-w-3xl mx-auto">
+        {/* Film Icon */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.5 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: "backOut" }}
+          className="inline-flex items-center justify-center w-24 h-24 rounded-full border-2 border-gold/30 bg-gold/5 backdrop-blur-sm mb-8"
+        >
+          <Film size={40} className="text-gold" />
+        </motion.div>
+
+        {/* Label */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="label-caps mb-4 tracking-[0.3em]"
+        >
+          Cinematic Productions
+        </motion.p>
+
+        {/* Main Heading */}
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.8 }}
+          className="heading-display text-5xl md:text-7xl lg:text-8xl mb-6"
+        >
+          Coming Soon
+        </motion.h1>
+
+        {/* Decorative Divider */}
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ delay: 0.6, duration: 0.8 }}
+          className="w-24 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-8"
+        />
+
+        {/* Description */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.7 }}
+          className="text-body text-lg md:text-xl max-w-xl mx-auto mb-12 leading-relaxed"
+        >
+          We&apos;re preparing something extraordinary. Our cinematic films —
+          wedding stories, documentaries, fashion films, and more — will be
+          available here soon.
+        </motion.p>
+
+        {/* Feature Highlights */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.9 }}
+          className="flex flex-wrap items-center justify-center gap-6 md:gap-10 mb-12"
+        >
+          {[
+            { icon: Play, label: "4K Films" },
+            { icon: Clock, label: "Wedding Stories" },
+            { icon: Film, label: "Documentaries" },
+          ].map((item, i) => (
+            <div
+              key={i}
+              className="flex items-center gap-2 text-brand-text-secondary"
+            >
+              <item.icon size={16} className="text-gold" />
+              <span className="text-sm uppercase tracking-wider">{item.label}</span>
+            </div>
+          ))}
+        </motion.div>
+
+        {/* CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.1 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+        >
+          <Link href="/contact" className="btn-primary">
+            <Bell size={18} />
+            <span>Get Notified</span>
+          </Link>
+          <Link
+            href="/portfolio"
+            className="px-6 py-3 border border-brand-border rounded-md text-brand-text-secondary hover:text-gold hover:border-gold/50 transition-all duration-300 text-sm uppercase tracking-wider"
           >
-            Cinematic Storytelling
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="heading-display text-5xl md:text-7xl"
-          >
-            Films
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-            className="text-body text-lg mt-4 max-w-xl mx-auto"
-          >
-            Wedding films, documentaries, fashion films, and cinematic
-            projects — crafted with passion.
-          </motion.p>
-        </div>
-      </section>
+            View Photography
+          </Link>
+        </motion.div>
 
-      {/* Films Grid */}
-      <section className="section" ref={ref}>
-        <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {movies.map((movie, i) => (
-              <motion.div
-                key={movie.id}
-                initial={{ opacity: 0, y: 40 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: i * 0.15 }}
-              >
-                <div className="card overflow-hidden group">
-                  {/* Poster */}
-                  <div className="relative aspect-[2/3] overflow-hidden">
-                    <Image
-                      src={movie.poster}
-                      alt={movie.title}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+        {/* Subtle Countdown feel */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.4 }}
+          className="text-brand-text-muted text-xs mt-16 uppercase tracking-[0.2em]"
+        >
+          Brifford Films • Est. 2024
+        </motion.p>
+      </div>
 
-                    {/* Play Button */}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                      <div className="w-20 h-20 rounded-full border-2 border-gold flex items-center justify-center bg-black/50 backdrop-blur-sm animate-pulse-gold">
-                        <Play size={32} className="text-gold ml-1" fill="currentColor" />
-                      </div>
-                    </div>
-
-                    {/* Genre Badge */}
-                    <div className="absolute top-4 left-4">
-                      <span className="px-3 py-1 bg-black/60 backdrop-blur-sm text-gold text-xs uppercase tracking-wider rounded-full border border-gold/20">
-                        {movie.genre}
-                      </span>
-                    </div>
-
-                    {/* Bottom Info */}
-                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                      <div className="flex items-center gap-3 text-white/70 text-xs">
-                        <span className="flex items-center gap-1">
-                          <Clock size={12} />
-                          {movie.duration}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Monitor size={12} />
-                          {movie.resolution}
-                        </span>
-                      </div>
-                      {movie.rating && (
-                        <span className="flex items-center gap-1 text-gold text-xs">
-                          <Star size={12} fill="currentColor" />
-                          {movie.rating}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Info */}
-                  <div className="p-6">
-                    <h3 className="text-lg font-heading font-medium text-brand-text group-hover:text-gold transition-colors duration-300 mb-2">
-                      {movie.title}
-                    </h3>
-                    <p className="text-body text-sm line-clamp-2 mb-4">
-                      {movie.description}
-                    </p>
-
-                    <div className="flex items-center justify-between pt-4 border-t border-brand-border">
-                      <div>
-                        <p className="text-brand-text-muted text-xs">Price</p>
-                        <p className="text-gold text-lg font-heading font-semibold">
-                          KES {movie.price.toLocaleString()}
-                        </p>
-                      </div>
-                      <div className="flex gap-2">
-                        {movie.downloadSize && (
-                          <span className="flex items-center gap-1 text-brand-text-muted text-xs px-2 py-1 rounded bg-surface-elevated border border-brand-border">
-                            <Download size={12} />
-                            {movie.downloadSize}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <button className="btn-primary w-full mt-4 justify-center">
-                      <span>Purchase Film</span>
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+      {/* Bottom Gradient Fade */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0A0A0A] to-transparent" />
+    </section>
   );
 }
