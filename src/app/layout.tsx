@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ClientLayoutWrapper from "@/components/layout/ClientLayoutWrapper";
 import { siteConfig } from "@/config/site";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
 const inter = Inter({
@@ -69,6 +70,7 @@ export default function RootLayout({
         <ClientLayoutWrapper header={<Header />} footer={<Footer />}>
           {children}
         </ClientLayoutWrapper>
+        <Analytics />
       </body>
     </html>
   );
