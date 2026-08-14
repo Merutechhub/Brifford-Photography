@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import { formatError } from "@/lib/utils/error";
 
 // ─── Categories ────────────────────────────────────────────────────────────
 
@@ -12,7 +13,7 @@ export async function getCategories() {
     .select("*")
     .order("sort_order", { ascending: true });
 
-  if (error) return { data: [], error: error.message };
+  if (error) return { data: [], error: formatError(error) };
   return { data: data ?? [] };
 }
 
@@ -24,7 +25,7 @@ export async function getCategoryBySlug(slug: string) {
     .eq("slug", slug)
     .single();
 
-  if (error) return { data: null, error: error.message };
+  if (error) return { data: null, error: formatError(error) };
   return { data };
 }
 
@@ -40,11 +41,14 @@ export async function upsertCategory(
   }>
 ) {
   const supabase = await createClient();
-  const { error } = category.id
-    ? await supabase.from("categories").update(category).eq("id", category.id)
-    : await supabase.from("categories").insert(category);
+  
+  const { id, ...rest } = category;
+  
+  const { error } = id
+    ? await supabase.from("categories").update(rest).eq("id", id)
+    : await supabase.from("categories").insert(rest);
 
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/portfolio");
   revalidatePath("/portfolio");
   return { success: true };
@@ -53,7 +57,7 @@ export async function upsertCategory(
 export async function deleteCategory(id: string) {
   const supabase = await createClient();
   const { error } = await supabase.from("categories").delete().eq("id", id);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/portfolio");
   return { success: true };
 }
@@ -87,7 +91,7 @@ export async function getProjects(options?: {
   query = query.order("date", { ascending: false });
   const { data, error } = await query;
 
-  if (error) return { data: [], error: error.message };
+  if (error) return { data: [], error: formatError(error) };
   return { data: data ?? [] };
 }
 
@@ -99,7 +103,7 @@ export async function getProjectBySlug(slug: string) {
     .eq("slug", slug)
     .single();
 
-  if (error) return { data: null, error: error.message };
+  if (error) return { data: null, error: formatError(error) };
   return { data };
 }
 
@@ -114,7 +118,7 @@ export async function upsertProject(
     ? await supabase.from("projects").update(rest).eq("id", id).select().single()
     : await supabase.from("projects").insert(rest).select().single();
 
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/portfolio");
   revalidatePath("/portfolio");
   return { success: true, data };
@@ -123,7 +127,7 @@ export async function upsertProject(
 export async function deleteProject(id: string) {
   const supabase = await createClient();
   const { error } = await supabase.from("projects").delete().eq("id", id);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/portfolio");
   revalidatePath("/portfolio");
   return { success: true };
@@ -142,7 +146,7 @@ export async function addProjectImage(image: {
 }) {
   const supabase = await createClient();
   const { error } = await supabase.from("project_images").insert(image);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/portfolio");
   return { success: true };
 }
@@ -157,7 +161,7 @@ export async function deleteProjectImage(id: string, cloudinaryId: string) {
   }).catch(() => {});
 
   const { error } = await supabase.from("project_images").delete().eq("id", id);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/portfolio");
   return { success: true };
 }

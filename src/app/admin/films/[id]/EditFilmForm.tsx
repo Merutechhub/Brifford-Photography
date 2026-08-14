@@ -33,7 +33,7 @@ export default function EditFilmForm({ film }: { film: any }) {
     title: film.title || "",
     slug: film.slug || "",
     description: film.description || "",
-    poster_url: film.poster_url || "",
+    poster: film.poster || "",
     trailer_url: film.trailer_url || "",
     streaming_url: film.streaming_url || "",
     duration: film.duration || "",
@@ -146,10 +146,10 @@ export default function EditFilmForm({ film }: { film: any }) {
             Film Poster
           </label>
           <div className="flex flex-col gap-4">
-            {formData.poster_url && (
+            {formData.poster && (
               <div className="relative w-40 h-56 rounded-lg overflow-hidden border border-brand-border">
                 <Image
-                  src={formData.poster_url}
+                  src={formData.poster}
                   alt="Poster"
                   fill
                   className="object-cover"
@@ -166,7 +166,7 @@ export default function EditFilmForm({ film }: { film: any }) {
                 if (results.length > 0) {
                   setFormData((prev) => ({
                     ...prev,
-                    poster_url: results[0].url,
+                    poster: results[0].url,
                   }));
                 }
               }}

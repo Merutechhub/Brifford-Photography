@@ -49,8 +49,8 @@ export default async function AdminFilmsPage() {
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-4">
                       <div className="relative w-12 h-16 rounded-md overflow-hidden border border-brand-border flex-shrink-0 bg-surface-elevated">
-                        {film.poster_url ? (
-                          <Image src={film.poster_url} alt={film.title} fill className="object-cover" unoptimized />
+                        {film.poster ? (
+                          <Image src={film.poster} alt={film.title} fill className="object-cover" unoptimized />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center">
                             <Film size={18} className="text-brand-text-muted" />

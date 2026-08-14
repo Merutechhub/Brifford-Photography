@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { getProjects, deleteProject } from "@/actions/portfolio";
 import { redirect } from "next/navigation";
-import { Plus, Edit3, Trash2, Image as ImageIcon, Eye, EyeOff } from "lucide-react";
+import { Plus, Edit3, Trash2, Image as ImageIcon, Eye, EyeOff, FolderOpen } from "lucide-react";
 import Link from "next/link";
 import { revalidatePath } from "next/cache";
 import DeleteButton from "@/components/admin/DeleteButton";
@@ -32,12 +32,20 @@ export default async function AdminPortfolioPage() {
             Manage your projects, galleries, and categories.
           </p>
         </div>
-        <Link href="/admin/portfolio/new" className="btn-primary">
-          <span className="flex items-center gap-2">
-            <Plus size={18} />
-            New Project
-          </span>
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link href="/admin/portfolio/categories" className="btn-secondary">
+            <span className="flex items-center gap-2">
+              <FolderOpen size={18} />
+              Categories
+            </span>
+          </Link>
+          <Link href="/admin/portfolio/new" className="btn-primary">
+            <span className="flex items-center gap-2">
+              <Plus size={18} />
+              New Project
+            </span>
+          </Link>
+        </div>
       </div>
 
       <div className="bg-surface border border-brand-border rounded-xl overflow-hidden">

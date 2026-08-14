@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import { formatError } from "@/lib/utils/error";
 
 export async function getBlogPosts(options?: {
   published?: boolean;
@@ -17,7 +18,7 @@ export async function getBlogPosts(options?: {
   query = query.order("created_at", { ascending: false });
   const { data, error } = await query;
 
-  if (error) return { data: [], error: error.message };
+  if (error) return { data: [], error: formatError(error) };
   return { data: data ?? [] };
 }
 
@@ -29,7 +30,7 @@ export async function getBlogPostBySlug(slug: string) {
     .eq("slug", slug)
     .single();
 
-  if (error) return { data: null, error: error.message };
+  if (error) return { data: null, error: formatError(error) };
   return { data };
 }
 
@@ -42,7 +43,7 @@ export async function upsertBlogPost(post: Record<string, unknown>) {
     ? await supabase.from("blog_posts").update(rest).eq("id", id).select().single()
     : await supabase.from("blog_posts").insert(rest).select().single();
 
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/blog");
   revalidatePath("/blog");
   return { success: true, data };
@@ -51,7 +52,7 @@ export async function upsertBlogPost(post: Record<string, unknown>) {
 export async function deleteBlogPost(id: string) {
   const supabase = await createClient();
   const { error } = await supabase.from("blog_posts").delete().eq("id", id);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/blog");
   revalidatePath("/blog");
   return { success: true };

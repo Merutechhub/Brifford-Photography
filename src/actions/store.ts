@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import { formatError } from "@/lib/utils/error";
 
 export async function getProducts(options?: {
   published?: boolean;
@@ -17,7 +18,7 @@ export async function getProducts(options?: {
   query = query.order("created_at", { ascending: false });
   const { data, error } = await query;
 
-  if (error) return { data: [], error: error.message };
+  if (error) return { data: null, error: formatError(error) };
   return { data: data ?? [] };
 }
 
@@ -29,7 +30,7 @@ export async function upsertProduct(product: Record<string, unknown>) {
     ? await supabase.from("products").update(rest).eq("id", id).select().single()
     : await supabase.from("products").insert(rest).select().single();
 
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/store");
   revalidatePath("/store");
   return { success: true, data };
@@ -38,7 +39,7 @@ export async function upsertProduct(product: Record<string, unknown>) {
 export async function deleteProduct(id: string) {
   const supabase = await createClient();
   const { error } = await supabase.from("products").delete().eq("id", id);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/store");
   revalidatePath("/store");
   return { success: true };

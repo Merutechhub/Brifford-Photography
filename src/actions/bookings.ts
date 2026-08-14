@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import { formatError } from "@/lib/utils/error";
 
 const BookingSchema = z.object({
   clientName: z.string().min(2, "Name must be at least 2 characters"),
@@ -56,7 +57,7 @@ export async function getBookings() {
     .select("*, packages(name, price, currency)")
     .order("created_at", { ascending: false });
 
-  if (error) return { data: [], error: error.message };
+  if (error) return { data: null, error: formatError(error) };
   return { data: data ?? [] };
 }
 
@@ -71,7 +72,7 @@ export async function updateBookingStatus(
     .update({ status, admin_notes: adminNotes, updated_at: new Date().toISOString() })
     .eq("id", id);
 
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/bookings");
   return { success: true };
 }

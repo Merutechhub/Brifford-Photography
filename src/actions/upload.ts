@@ -1,6 +1,7 @@
 "use server";
 
 import { createServiceClient } from "@/lib/supabase/server";
+import { formatError } from "@/lib/utils/error";
 
 const BUCKET = "cms-media";
 const MAX_SIZE_MB = 10;
@@ -41,7 +42,7 @@ export async function uploadImageFile(formData: FormData): Promise<{ url?: strin
     .from(BUCKET)
     .upload(path, buffer, { contentType: file.type, upsert: false });
 
-  if (uploadError) return { error: uploadError.message };
+  if (uploadError) return { error: formatError(uploadError) };
 
   const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
   return { url: data.publicUrl };

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Star, CheckCircle, XCircle, Trash2, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { revalidatePath } from "next/cache";
+import { Plus, Edit2 } from "lucide-react";
 import DeleteButton from "@/components/admin/DeleteButton";
 export default async function AdminTestimonialsPage() {
   const supabase = await createClient();
@@ -47,6 +48,10 @@ export default async function AdminTestimonialsPage() {
             Manage client reviews and feature them on the homepage.
           </p>
         </div>
+        <Link href="/admin/testimonials/new" className="btn-primary">
+          <Plus size={18} />
+          <span>Add Testimonial</span>
+        </Link>
       </div>
 
       <div className="bg-surface border border-brand-border rounded-xl overflow-hidden">
@@ -144,6 +149,13 @@ export default async function AdminTestimonialsPage() {
                             {t.is_featured ? <Eye size={18} /> : <EyeOff size={18} />}
                           </button>
                         </form>
+                        <Link
+                          href={`/admin/testimonials/${t.id}`}
+                          className="p-2 text-brand-text-muted hover:text-gold hover:bg-gold/10 rounded-lg transition-colors"
+                          title="Edit"
+                        >
+                          <Edit2 size={18} />
+                        </Link>
                         <form action={handleDelete}>
                           <input type="hidden" name="id" value={t.id} />
                           <DeleteButton id={t.id} itemName={t.client_name} />

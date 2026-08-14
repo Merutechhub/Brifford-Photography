@@ -2,6 +2,7 @@
 
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import { formatError } from "@/lib/utils/error";
 
 export type SettingsActionState = {
   success?: boolean;
@@ -75,7 +76,7 @@ export async function updateSiteSettings(settings: Record<string, string>) {
     .from("site_settings")
     .upsert(upserts, { onConflict: "key" });
 
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/");
   revalidatePath("/about");
   revalidatePath("/admin/settings");
@@ -108,7 +109,7 @@ export async function upsertHeroSlide(slide: HeroSlide): Promise<SettingsActionS
   const { error } = id
     ? await supabase.from("hero_slides").update(rest).eq("id", id)
     : await supabase.from("hero_slides").insert(rest);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/");
   revalidatePath("/admin/settings");
   return { success: true, timestamp: Date.now() };
@@ -117,7 +118,7 @@ export async function upsertHeroSlide(slide: HeroSlide): Promise<SettingsActionS
 export async function deleteHeroSlide(id: string): Promise<SettingsActionState> {
   const supabase = await createServiceClient();
   const { error } = await supabase.from("hero_slides").delete().eq("id", id);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/");
   revalidatePath("/admin/settings");
   return { success: true, timestamp: Date.now() };
@@ -149,7 +150,7 @@ export async function upsertFAQ(faq: FAQ): Promise<SettingsActionState> {
   const { error } = id
     ? await supabase.from("faqs").update(rest).eq("id", id)
     : await supabase.from("faqs").insert(rest);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/");
   revalidatePath("/admin/settings");
   return { success: true, timestamp: Date.now() };
@@ -158,7 +159,7 @@ export async function upsertFAQ(faq: FAQ): Promise<SettingsActionState> {
 export async function deleteFAQ(id: string): Promise<SettingsActionState> {
   const supabase = await createServiceClient();
   const { error } = await supabase.from("faqs").delete().eq("id", id);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/");
   revalidatePath("/admin/settings");
   return { success: true, timestamp: Date.now() };
@@ -189,7 +190,7 @@ export async function upsertAward(award: Award): Promise<SettingsActionState> {
   const { error } = id
     ? await supabase.from("awards").update(rest).eq("id", id)
     : await supabase.from("awards").insert(rest);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/");
   revalidatePath("/admin/settings");
   return { success: true, timestamp: Date.now() };
@@ -198,7 +199,7 @@ export async function upsertAward(award: Award): Promise<SettingsActionState> {
 export async function deleteAward(id: string): Promise<SettingsActionState> {
   const supabase = await createServiceClient();
   const { error } = await supabase.from("awards").delete().eq("id", id);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/");
   revalidatePath("/admin/settings");
   return { success: true, timestamp: Date.now() };
@@ -231,7 +232,7 @@ export async function upsertTeamMember(member: TeamMember): Promise<SettingsActi
   const { error } = id
     ? await supabase.from("team_members").update(rest).eq("id", id)
     : await supabase.from("team_members").insert(rest);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/about");
   revalidatePath("/admin/settings");
   return { success: true, timestamp: Date.now() };
@@ -240,7 +241,7 @@ export async function upsertTeamMember(member: TeamMember): Promise<SettingsActi
 export async function deleteTeamMember(id: string): Promise<SettingsActionState> {
   const supabase = await createServiceClient();
   const { error } = await supabase.from("team_members").delete().eq("id", id);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/about");
   revalidatePath("/admin/settings");
   return { success: true, timestamp: Date.now() };
@@ -259,8 +260,22 @@ export async function getTestimonials(options?: {
   if (options?.featured) query = query.eq("is_featured", true);
   query = query.order("created_at", { ascending: false });
   const { data, error } = await query;
-  if (error) return { data: [], error: error.message };
+  if (error) return { data: [], error: formatError(error) };
   return { data: data ?? [] };
+}
+
+export async function upsertTestimonial(testimonial: Record<string, unknown>) {
+  const supabase = await createClient();
+  const { id, ...rest } = testimonial as { id?: string; [key: string]: unknown };
+  
+  const { data, error } = id
+    ? await supabase.from("testimonials").update(rest).eq("id", id).select().single()
+    : await supabase.from("testimonials").insert(rest).select().single();
+
+  if (error) return { error: formatError(error) };
+  revalidatePath("/admin/testimonials");
+  revalidatePath("/testimonials");
+  return { success: true, data };
 }
 
 export async function updateTestimonial(
@@ -272,7 +287,7 @@ export async function updateTestimonial(
     .from("testimonials")
     .update(updates)
     .eq("id", id);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/testimonials");
   revalidatePath("/testimonials");
   return { success: true };
@@ -281,7 +296,7 @@ export async function updateTestimonial(
 export async function deleteTestimonial(id: string) {
   const supabase = await createClient();
   const { error } = await supabase.from("testimonials").delete().eq("id", id);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/testimonials");
   return { success: true };
 }
@@ -294,7 +309,7 @@ export async function getPackages() {
     .from("packages")
     .select("*")
     .order("sort_order", { ascending: true });
-  if (error) return { data: [], error: error.message };
+  if (error) return { data: [], error: formatError(error) };
   return { data: data ?? [] };
 }
 
@@ -304,7 +319,7 @@ export async function upsertPackage(pkg: Record<string, unknown>) {
   const { error } = id
     ? await supabase.from("packages").update(rest).eq("id", id)
     : await supabase.from("packages").insert(rest);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/packages");
   revalidatePath("/book");
   return { success: true };
@@ -313,7 +328,7 @@ export async function upsertPackage(pkg: Record<string, unknown>) {
 export async function deletePackage(id: string) {
   const supabase = await createClient();
   const { error } = await supabase.from("packages").delete().eq("id", id);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/packages");
   return { success: true };
 }
@@ -327,7 +342,7 @@ export async function getMovies(options?: { published?: boolean }) {
     query = query.eq("is_published", options.published);
   query = query.order("created_at", { ascending: false });
   const { data, error } = await query;
-  if (error) return { data: [], error: error.message };
+  if (error) return { data: [], error: formatError(error) };
   return { data: data ?? [] };
 }
 
@@ -337,7 +352,7 @@ export async function upsertMovie(movie: Record<string, unknown>) {
   const { data, error } = id
     ? await supabase.from("movies").update(rest).eq("id", id).select().single()
     : await supabase.from("movies").insert(rest).select().single();
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/films");
   revalidatePath("/films");
   return { success: true, data };
@@ -346,7 +361,7 @@ export async function upsertMovie(movie: Record<string, unknown>) {
 export async function deleteMovie(id: string) {
   const supabase = await createClient();
   const { error } = await supabase.from("movies").delete().eq("id", id);
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/films");
   revalidatePath("/films");
   return { success: true };

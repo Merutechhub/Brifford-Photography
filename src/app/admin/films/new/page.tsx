@@ -32,7 +32,7 @@ export default function AdminNewFilmPage() {
     title: "",
     slug: "",
     description: "",
-    poster_url: "",
+    poster: "",
     trailer_url: "",
     streaming_url: "",
     duration: "",
@@ -145,10 +145,10 @@ export default function AdminNewFilmPage() {
             Film Poster
           </label>
           <div className="flex flex-col gap-4">
-            {formData.poster_url && (
+            {formData.poster && (
               <div className="relative w-40 h-56 rounded-lg overflow-hidden border border-brand-border">
                 <Image
-                  src={formData.poster_url}
+                  src={formData.poster}
                   alt="Poster"
                   fill
                   className="object-cover"
@@ -165,7 +165,7 @@ export default function AdminNewFilmPage() {
                 if (results.length > 0) {
                   setFormData((prev) => ({
                     ...prev,
-                    poster_url: results[0].url,
+                    poster: results[0].url,
                   }));
                 }
               }}

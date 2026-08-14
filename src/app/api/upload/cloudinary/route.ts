@@ -13,10 +13,12 @@ export async function POST(request: NextRequest) {
   const { folder } = await request.json();
   const allowedFolders = [
     "brifford/portfolio",
+    "brifford/categories",
     "brifford/blog",
     "brifford/products",
     "brifford/films",
     "brifford/team",
+    "brifford/clients",
   ];
 
   if (!allowedFolders.includes(folder)) {

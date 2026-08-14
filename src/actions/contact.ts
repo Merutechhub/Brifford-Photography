@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import { formatError } from "@/lib/utils/error";
 
 const ContactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -48,7 +49,7 @@ export async function getContactMessages() {
     .select("*")
     .order("created_at", { ascending: false });
 
-  if (error) return { data: [], error: error.message };
+  if (error) return { data: null, error: formatError(error) };
   return { data: data ?? [] };
 }
 
@@ -59,7 +60,7 @@ export async function markMessageRead(id: string, isRead: boolean) {
     .update({ is_read: isRead })
     .eq("id", id);
 
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/messages");
   return { success: true };
 }
@@ -71,7 +72,7 @@ export async function archiveMessage(id: string) {
     .update({ is_archived: true })
     .eq("id", id);
 
-  if (error) return { error: error.message };
+  if (error) return { error: formatError(error) };
   revalidatePath("/admin/messages");
   return { success: true };
 }
