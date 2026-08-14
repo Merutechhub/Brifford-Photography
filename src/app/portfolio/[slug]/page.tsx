@@ -9,20 +9,21 @@ export default async function ProjectOrCategoryPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const decodedSlug = decodeURIComponent(slug);
 
   // Try to find project by slug
-  const { data: project } = await getProjectBySlug(slug);
+  const { data: project } = await getProjectBySlug(decodedSlug);
 
   if (project) {
     return <ProjectDetailClient project={project} />;
   }
 
   // If no project found, check if it's a category slug
-  const { data: category } = await getCategoryBySlug(slug);
+  const { data: category } = await getCategoryBySlug(decodedSlug);
 
   if (category) {
     const { data: categoryProjects } = await getProjects({ 
-      categorySlug: slug, 
+      categorySlug: decodedSlug, 
       published: true 
     });
     return <CategoryDetailClient category={category} projects={categoryProjects} />;

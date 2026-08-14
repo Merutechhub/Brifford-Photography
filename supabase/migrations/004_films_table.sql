@@ -26,11 +26,13 @@ create table if not exists films (
 alter table films enable row level security;
 
 -- Public can read published films
+drop policy if exists "Public read published films" on films;
 create policy "Public read published films"
   on films for select
   using (is_published = true);
 
 -- Admins have full access
+drop policy if exists "Admin full access films" on films;
 create policy "Admin full access films"
   on films for all
   using (is_admin());

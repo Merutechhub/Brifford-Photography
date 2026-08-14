@@ -26,22 +26,7 @@ export const siteConfig = {
 
 export const navigation: NavItem[] = [
   { label: "Home", href: "/" },
-  {
-    label: "Portfolio",
-    href: "/portfolio",
-    children: [
-      { label: "Weddings", href: "/portfolio/weddings" },
-      { label: "Traditional Weddings", href: "/portfolio/traditional-weddings" },
-      { label: "Engagements", href: "/portfolio/engagements" },
-      { label: "Graduation", href: "/portfolio/graduation" },
-      { label: "Corporate", href: "/portfolio/corporate" },
-      { label: "Family", href: "/portfolio/family" },
-      { label: "Fashion", href: "/portfolio/fashion" },
-      { label: "Lifestyle", href: "/portfolio/lifestyle" },
-      { label: "Drone", href: "/portfolio/drone" },
-      { label: "Commercial", href: "/portfolio/commercial" },
-    ],
-  },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Films", href: "/films" },
   { label: "Store", href: "/store" },
   { label: "About", href: "/about" },

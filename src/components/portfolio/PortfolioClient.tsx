@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useInView } from "@/hooks/useInView";
 
-export default function PortfolioClient({ categories }: { categories: any[] }) {
+export default function PortfolioClient({ categories, projects }: { categories: any[], projects?: any[] }) {
   const { ref, isInView } = useInView({ threshold: 0.05 });
 
   return (
@@ -103,6 +103,55 @@ export default function PortfolioClient({ categories }: { categories: any[] }) {
           )}
         </div>
       </section>
+
+      {/* Projects Grid */}
+      {projects && projects.length > 0 && (
+        <section className="section bg-surface-elevated/30">
+          <div className="container-custom">
+            <div className="mb-12 text-center">
+              <h2 className="heading-display text-3xl md:text-5xl mb-4">All Projects</h2>
+              <div className="section-divider-center" />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((project, i) => (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.6, delay: i * 0.1 }}
+                >
+                  <Link
+                    href={`/portfolio/${project.slug}`}
+                    className="group block"
+                  >
+                    <div className="hover-reveal rounded-lg overflow-hidden aspect-[4/5] bg-surface-elevated">
+                      {project.cover_image && (
+                        <Image
+                          src={project.cover_image}
+                          alt={project.title}
+                          fill
+                          className="object-cover"
+                          unoptimized
+                        />
+                      )}
+                      <div className="reveal-content p-6">
+                        <h3 className="text-xl font-heading font-light text-white">
+                          {project.title}
+                        </h3>
+                        <p className="text-white/60 text-sm mt-2">
+                          {project.location}
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }

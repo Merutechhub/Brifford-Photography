@@ -1,5 +1,7 @@
 import PortfolioClient from "@/components/portfolio/PortfolioClient";
-import { getCategories } from "@/actions/portfolio";
+import { getCategories, getProjects } from "@/actions/portfolio";
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: "Portfolio | Brifford Photography",
@@ -7,9 +9,12 @@ export const metadata = {
 };
 
 export default async function PortfolioPage() {
-  const { data: categories } = await getCategories();
+  const [{ data: categories }, { data: projects }] = await Promise.all([
+    getCategories(),
+    getProjects({ published: true })
+  ]);
 
   return (
-    <PortfolioClient categories={categories || []} />
+    <PortfolioClient categories={categories || []} projects={projects || []} />
   );
 }
