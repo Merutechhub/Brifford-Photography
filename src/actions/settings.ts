@@ -103,16 +103,21 @@ export async function getHeroSlides(): Promise<HeroSlide[]> {
   return data ?? [];
 }
 
-export async function upsertHeroSlide(slide: HeroSlide): Promise<SettingsActionState> {
-  const supabase = await createServiceClient();
-  const { id, ...rest } = slide;
-  const { error } = id
-    ? await supabase.from("hero_slides").update(rest).eq("id", id)
-    : await supabase.from("hero_slides").insert(rest);
-  if (error) return { error: formatError(error) };
-  revalidatePath("/");
-  revalidatePath("/admin/settings");
-  return { success: true, timestamp: Date.now() };
+export async function upsertHeroSlide(slide: HeroSlide): Promise<{ success?: boolean; error?: string; timestamp?: number; data?: HeroSlide }> {
+  try {
+    const supabase = await createServiceClient();
+    const { id, ...rest } = slide;
+    const { data, error } = id
+      ? await supabase.from("hero_slides").update(rest).eq("id", id).select().single()
+      : await supabase.from("hero_slides").insert(rest).select().single();
+    if (error) return { error: formatError(error) };
+    revalidatePath("/");
+    revalidatePath("/admin/settings");
+    return { success: true, timestamp: Date.now(), data };
+  } catch (err: any) {
+    console.error("[upsertHeroSlide] Error:", err);
+    return { error: err.message || "An unexpected error occurred." };
+  }
 }
 
 export async function deleteHeroSlide(id: string): Promise<SettingsActionState> {
@@ -144,16 +149,21 @@ export async function getFAQs(): Promise<FAQ[]> {
   return data ?? [];
 }
 
-export async function upsertFAQ(faq: FAQ): Promise<SettingsActionState> {
-  const supabase = await createServiceClient();
-  const { id, ...rest } = faq;
-  const { error } = id
-    ? await supabase.from("faqs").update(rest).eq("id", id)
-    : await supabase.from("faqs").insert(rest);
-  if (error) return { error: formatError(error) };
-  revalidatePath("/");
-  revalidatePath("/admin/settings");
-  return { success: true, timestamp: Date.now() };
+export async function upsertFAQ(faq: FAQ): Promise<{ success?: boolean; error?: string; timestamp?: number; data?: FAQ }> {
+  try {
+    const supabase = await createServiceClient();
+    const { id, ...rest } = faq;
+    const { data, error } = id
+      ? await supabase.from("faqs").update(rest).eq("id", id).select().single()
+      : await supabase.from("faqs").insert(rest).select().single();
+    if (error) return { error: formatError(error) };
+    revalidatePath("/");
+    revalidatePath("/admin/settings");
+    return { success: true, timestamp: Date.now(), data };
+  } catch (err: any) {
+    console.error("[upsertFAQ] Error:", err);
+    return { error: err.message || "An unexpected error occurred." };
+  }
 }
 
 export async function deleteFAQ(id: string): Promise<SettingsActionState> {
@@ -184,16 +194,21 @@ export async function getAwards(): Promise<Award[]> {
   return data ?? [];
 }
 
-export async function upsertAward(award: Award): Promise<SettingsActionState> {
-  const supabase = await createServiceClient();
-  const { id, ...rest } = award;
-  const { error } = id
-    ? await supabase.from("awards").update(rest).eq("id", id)
-    : await supabase.from("awards").insert(rest);
-  if (error) return { error: formatError(error) };
-  revalidatePath("/");
-  revalidatePath("/admin/settings");
-  return { success: true, timestamp: Date.now() };
+export async function upsertAward(award: Award): Promise<{ success?: boolean; error?: string; timestamp?: number; data?: Award }> {
+  try {
+    const supabase = await createServiceClient();
+    const { id, ...rest } = award;
+    const { data, error } = id
+      ? await supabase.from("awards").update(rest).eq("id", id).select().single()
+      : await supabase.from("awards").insert(rest).select().single();
+    if (error) return { error: formatError(error) };
+    revalidatePath("/");
+    revalidatePath("/admin/settings");
+    return { success: true, timestamp: Date.now(), data };
+  } catch (err: any) {
+    console.error("[upsertAward] Error:", err);
+    return { error: err.message || "An unexpected error occurred." };
+  }
 }
 
 export async function deleteAward(id: string): Promise<SettingsActionState> {
@@ -226,16 +241,21 @@ export async function getTeamMembers(): Promise<TeamMember[]> {
   return data ?? [];
 }
 
-export async function upsertTeamMember(member: TeamMember): Promise<SettingsActionState> {
-  const supabase = await createServiceClient();
-  const { id, ...rest } = member;
-  const { error } = id
-    ? await supabase.from("team_members").update(rest).eq("id", id)
-    : await supabase.from("team_members").insert(rest);
-  if (error) return { error: formatError(error) };
-  revalidatePath("/about");
-  revalidatePath("/admin/settings");
-  return { success: true, timestamp: Date.now() };
+export async function upsertTeamMember(member: TeamMember): Promise<{ success?: boolean; error?: string; timestamp?: number; data?: TeamMember }> {
+  try {
+    const supabase = await createServiceClient();
+    const { id, ...rest } = member;
+    const { data, error } = id
+      ? await supabase.from("team_members").update(rest).eq("id", id).select().single()
+      : await supabase.from("team_members").insert(rest).select().single();
+    if (error) return { error: formatError(error) };
+    revalidatePath("/about");
+    revalidatePath("/admin/settings");
+    return { success: true, timestamp: Date.now(), data };
+  } catch (err: any) {
+    console.error("[upsertTeamMember] Error:", err);
+    return { error: err.message || "An unexpected error occurred." };
+  }
 }
 
 export async function deleteTeamMember(id: string): Promise<SettingsActionState> {

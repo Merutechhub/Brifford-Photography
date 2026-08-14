@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, useEffect } from "react";
 import Image from "next/image";
 import { Plus, Trash2, Pencil, GripVertical, CheckCircle2, XCircle, X, Save } from "lucide-react";
 import {
@@ -30,6 +30,10 @@ export default function HeroSlidesManager({ initialSlides }: HeroSlidesManagerPr
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; msg: string } | null>(null);
   const [isPending, startTransition] = useTransition();
 
+  useEffect(() => {
+    setSlides(initialSlides);
+  }, [initialSlides]);
+
   const showFeedback = (type: "success" | "error", msg: string) => {
     setFeedback({ type, msg });
     setTimeout(() => setFeedback(null), 4000);
@@ -42,11 +46,19 @@ export default function HeroSlidesManager({ initialSlides }: HeroSlidesManagerPr
         showFeedback("error", result.error);
       } else {
         showFeedback("success", form.id ? "Slide updated!" : "Slide added!");
-        // Optimistic update
-        if (form.id) {
-          setSlides((prev) => prev.map((s) => (s.id === form.id ? form : s)));
+        if (result.data) {
+          if (form.id) {
+            setSlides((prev) => prev.map((s) => (s.id === form.id ? result.data! : s)));
+          } else {
+            setSlides((prev) => [...prev, result.data!]);
+          }
         } else {
-          setSlides((prev) => [...prev, { ...form, id: Date.now().toString() }]);
+          // Fallback if no data was returned (though it should be)
+          if (form.id) {
+            setSlides((prev) => prev.map((s) => (s.id === form.id ? form : s)));
+          } else {
+            setSlides((prev) => [...prev, { ...form, id: Date.now().toString() }]);
+          }
         }
         setEditing(null);
         setIsAdding(false);

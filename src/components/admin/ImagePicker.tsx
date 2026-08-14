@@ -50,6 +50,11 @@ export default function ImagePicker({
   // ── Upload a File object (device or dragged from web) ──────────────────────
   const uploadFile = useCallback(
     (file: File) => {
+      if (file.size > 50 * 1024 * 1024) {
+        showFeedback("error", "File is too large. Maximum size is 50 MB.");
+        return;
+      }
+
       startTransition(async () => {
         const fd = new FormData();
         fd.append("file", file);
@@ -313,7 +318,7 @@ export default function ImagePicker({
                     {" "}or drag & drop
                   </p>
                   <p className="text-xs text-brand-text-muted mt-0.5">
-                    JPG, PNG, WEBP, GIF, SVG — max 10 MB
+                    JPG, PNG, WEBP, GIF, SVG — max 50 MB
                   </p>
                 </div>
               </>
