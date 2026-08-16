@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import {
   Save, Globe, Type, Phone, CheckCircle2, XCircle, Loader2,
-  Layers, Film, Star, Trophy, Users, HelpCircle, Clock, Layout,
+  Layers, Film, Star, Trophy, Users, HelpCircle, Clock, Layout, ImageIcon,
 } from "lucide-react";
 import { saveSettingsAction, type SettingsActionState } from "@/actions/settings";
 import HeroSlidesManager from "./HeroSlidesManager";
@@ -28,6 +28,7 @@ const TABS: Tab[] = [
   { id: "sections", label: "Section Text", icon: Layout },
   { id: "cta", label: "Booking CTA", icon: Star },
   { id: "about", label: "About Page", icon: Type },
+  { id: "portfolio", label: "Portfolio Page", icon: ImageIcon },
   { id: "faq", label: "FAQs", icon: HelpCircle },
   { id: "awards", label: "Awards", icon: Trophy },
   { id: "team", label: "Team", icon: Users },
@@ -55,7 +56,7 @@ export default function SettingsForm({ settings, heroSlides, faqs, awards, teamM
   }, [state.success, state.error, state.timestamp]);
 
   // Tabs that use the main form action (scalar key-value settings)
-  const isFormTab = ["general", "contact", "sections", "cta", "about", "hours", "films"].includes(activeTab);
+  const isFormTab = ["general", "contact", "sections", "cta", "about", "portfolio", "hours", "films"].includes(activeTab);
   // Tabs with their own CRUD actions
   const isCrudTab = ["hero", "faq", "awards", "team"].includes(activeTab);
 
@@ -241,6 +242,17 @@ export default function SettingsForm({ settings, heroSlides, faqs, awards, teamM
                     <F label="Corporate Clients" name="about_stat_corporates" defaultValue={settings.about_stat_corporates} placeholder="50+" />
                     <F label="Awards Won" name="about_stat_awards" defaultValue={settings.about_stat_awards} placeholder="12" />
                   </div>
+                </div>
+              </Section>
+            )}
+
+            {/* ── PORTFOLIO PAGE ── */}
+            {activeTab === "portfolio" && (
+              <Section title="Portfolio Page" description="Hero banner and content for the /portfolio page.">
+                <FImg label="Hero Background Image" name="portfolio_hero_image" defaultValue={settings.portfolio_hero_image} />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <F label="Hero Label (small caps)" name="portfolio_hero_label" defaultValue={settings.portfolio_hero_label} placeholder="Our Work" />
+                  <F label="Hero Title" name="portfolio_hero_title" defaultValue={settings.portfolio_hero_title} placeholder="Portfolio" />
                 </div>
               </Section>
             )}

@@ -6,8 +6,12 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useInView } from "@/hooks/useInView";
 
-export default function PortfolioClient({ categories, projects }: { categories: any[], projects?: any[] }) {
+export default function PortfolioClient({ categories, projects, settings = {} }: { categories: any[], projects?: any[], settings?: Record<string, string> }) {
   const { ref, isInView } = useInView({ threshold: 0.05 });
+
+  const heroImage = settings.portfolio_hero_image || "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1920&q=80";
+  const heroLabel = settings.portfolio_hero_label || "Our Work";
+  const heroTitle = settings.portfolio_hero_title || "Portfolio";
 
   return (
     <>
@@ -16,8 +20,7 @@ export default function PortfolioClient({ categories, projects }: { categories: 
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1920&q=80')",
+            backgroundImage: `url('${heroImage}')`,
           }}
         />
         <div className="absolute inset-0 bg-black/60" />
@@ -28,7 +31,7 @@ export default function PortfolioClient({ categories, projects }: { categories: 
             transition={{ delay: 0.2 }}
             className="label-caps mb-4"
           >
-            Our Work
+            {heroLabel}
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -36,7 +39,7 @@ export default function PortfolioClient({ categories, projects }: { categories: 
             transition={{ delay: 0.3, duration: 0.8 }}
             className="heading-display text-5xl md:text-7xl"
           >
-            Portfolio
+            {heroTitle}
           </motion.h1>
           <motion.div
             initial={{ scaleX: 0 }}

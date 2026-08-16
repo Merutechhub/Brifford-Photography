@@ -95,7 +95,7 @@ export default async function AdminBlogPage() {
                     <td className="px-6 py-4 align-middle text-right">
                       <div className="flex justify-end gap-2">
                         <Link
-                          href={`/admin/blog/${post.id}`}
+                          href={`/admin/blog/${post.slug}`}
                           className="p-2 text-brand-text-secondary hover:text-gold hover:bg-gold/10 rounded-lg transition-colors"
                           title="Edit Post"
                         >

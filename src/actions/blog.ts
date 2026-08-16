@@ -35,7 +35,8 @@ export async function getBlogPostBySlug(slug: string) {
 }
 
 export async function upsertBlogPost(post: Record<string, unknown>) {
-  const supabase = await createClient();
+  const { createServiceClient } = await import("@/lib/supabase/server");
+  const supabase = await createServiceClient();
   const { id, ...rest } = post as { id?: string; [key: string]: unknown };
   rest.updated_at = new Date().toISOString();
 
@@ -50,7 +51,8 @@ export async function upsertBlogPost(post: Record<string, unknown>) {
 }
 
 export async function deleteBlogPost(id: string) {
-  const supabase = await createClient();
+  const { createServiceClient } = await import("@/lib/supabase/server");
+  const supabase = await createServiceClient();
   const { error } = await supabase.from("blog_posts").delete().eq("id", id);
   if (error) return { error: formatError(error) };
   revalidatePath("/admin/blog");

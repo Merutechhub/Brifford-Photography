@@ -285,7 +285,7 @@ export async function getTestimonials(options?: {
 }
 
 export async function upsertTestimonial(testimonial: Record<string, unknown>) {
-  const supabase = await createClient();
+  const supabase = await createServiceClient();
   const { id, ...rest } = testimonial as { id?: string; [key: string]: unknown };
   
   const { data, error } = id
@@ -293,6 +293,7 @@ export async function upsertTestimonial(testimonial: Record<string, unknown>) {
     : await supabase.from("testimonials").insert(rest).select().single();
 
   if (error) return { error: formatError(error) };
+  revalidatePath("/");
   revalidatePath("/admin/testimonials");
   revalidatePath("/testimonials");
   return { success: true, data };
@@ -302,22 +303,25 @@ export async function updateTestimonial(
   id: string,
   updates: { is_approved?: boolean; is_featured?: boolean }
 ) {
-  const supabase = await createClient();
+  const supabase = await createServiceClient();
   const { error } = await supabase
     .from("testimonials")
     .update(updates)
     .eq("id", id);
   if (error) return { error: formatError(error) };
+  revalidatePath("/");
   revalidatePath("/admin/testimonials");
   revalidatePath("/testimonials");
   return { success: true };
 }
 
 export async function deleteTestimonial(id: string) {
-  const supabase = await createClient();
+  const supabase = await createServiceClient();
   const { error } = await supabase.from("testimonials").delete().eq("id", id);
   if (error) return { error: formatError(error) };
+  revalidatePath("/");
   revalidatePath("/admin/testimonials");
+  revalidatePath("/testimonials");
   return { success: true };
 }
 
