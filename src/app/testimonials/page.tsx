@@ -9,10 +9,8 @@ export const metadata = {
 };
 
 export default async function TestimonialsPage() {
-  const [{ data: testimonials }, settings] = await Promise.all([
-    getTestimonials({ approved: true }),
-    getSiteSettings(),
-  ]);
+  const { data: testimonials } = await getTestimonials({ approved: true });
+  const settings = await getSiteSettings();
 
   return (
     <TestimonialsClient testimonials={testimonials || []} settings={settings} />

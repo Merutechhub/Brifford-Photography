@@ -10,11 +10,9 @@ export const metadata = {
 };
 
 export default async function PortfolioPage() {
-  const [{ data: categories }, { data: projects }, settings] = await Promise.all([
-    getCategories(),
-    getProjects({ published: true }),
-    getSiteSettings(),
-  ]);
+  const { data: categories } = await getCategories();
+  const { data: projects } = await getProjects({ published: true });
+  const settings = await getSiteSettings();
 
   return (
     <PortfolioClient categories={categories || []} projects={projects || []} settings={settings} />
