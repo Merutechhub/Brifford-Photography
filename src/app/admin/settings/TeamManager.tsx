@@ -184,6 +184,7 @@ export default function TeamManager({ initialMembers }: TeamManagerProps) {
             value={form.photo ?? ""}
             onChange={(url) => setForm((f) => ({ ...f, photo: url }))}
             aspectRatio="aspect-square"
+            useSupabase
           />
 
           <div>

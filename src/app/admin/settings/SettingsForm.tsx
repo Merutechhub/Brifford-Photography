@@ -383,6 +383,7 @@ function FImg({ label, name, defaultValue = "" }: FImgProps) {
         value={value}
         onChange={setValue}
         aspectRatio="aspect-video"
+        useSupabase
       />
     </div>
   );

@@ -1,10 +1,11 @@
 import { createClient } from "@/lib/supabase/server";
-import { getProducts, deleteProduct } from "@/actions/store";
+import { getProducts, deleteProduct, clearAllProducts } from "@/actions/store";
 import { redirect } from "next/navigation";
 import { Plus, Edit3, Trash2, Eye, EyeOff, Package } from "lucide-react";
 import Link from "next/link";
 import { revalidatePath } from "next/cache";
 import DeleteButton from "@/components/admin/DeleteButton";
+import ClearStoreButton from "./ClearStoreButton";
 
 export default async function AdminStorePage() {
   const supabase = await createClient();
@@ -23,6 +24,12 @@ export default async function AdminStorePage() {
     revalidatePath("/admin/store");
   }
 
+  async function handleClearAll() {
+    "use server";
+    await clearAllProducts();
+    revalidatePath("/admin/store");
+  }
+
   return (
     <div className="p-8 max-w-7xl mx-auto">
       <div className="flex justify-between items-center mb-8">
@@ -32,12 +39,17 @@ export default async function AdminStorePage() {
             Manage your physical and digital products.
           </p>
         </div>
-        <Link href="/admin/store/new" className="btn-primary">
-          <span className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          {(products?.length ?? 0) > 0 && (
+            <ClearStoreButton action={handleClearAll} count={products?.length ?? 0} />
+          )}
+          <Link href="/admin/store/new" className="btn-primary">
+            <span className="flex items-center gap-2">
             <Plus size={18} />
             New Product
           </span>
-        </Link>
+          </Link>
+        </div>
       </div>
 
       <div className="bg-surface border border-brand-border rounded-xl overflow-hidden">

@@ -7,6 +7,7 @@ import {
   ImageIcon, FolderOpen, ClipboardPaste,
 } from "lucide-react";
 import { uploadImageFile, fetchAndUploadUrl } from "@/actions/upload";
+import { uploadToSupabase } from "@/lib/supabaseUpload";
 
 export interface ImagePickerProps {
   /** Current image URL value */
@@ -17,6 +18,8 @@ export interface ImagePickerProps {
   label?: string;
   /** Aspect ratio class, e.g. "aspect-video" | "aspect-square" | "aspect-[3/4]" */
   aspectRatio?: string;
+  /** When true, uploads files directly to Supabase Storage (bypasses Vercel body limit) */
+  useSupabase?: boolean;
 }
 
 type Tab = "url" | "upload" | "web";
@@ -32,6 +35,7 @@ export default function ImagePicker({
   onChange,
   label,
   aspectRatio = "aspect-video",
+  useSupabase = false,
 }: ImagePickerProps) {
   const [activeTab, setActiveTab] = useState<Tab>("url");
   const [urlInput, setUrlInput] = useState(value || "");
@@ -56,9 +60,18 @@ export default function ImagePicker({
       }
 
       startTransition(async () => {
-        const fd = new FormData();
-        fd.append("file", file);
-        const result = await uploadImageFile(fd);
+        let result: { url?: string; error?: string };
+
+        if (useSupabase) {
+          // Direct browser → Supabase Storage upload (bypasses Vercel body limit)
+          result = await uploadToSupabase(file);
+        } else {
+          // Server action upload (works on localhost, limited on Vercel)
+          const fd = new FormData();
+          fd.append("file", file);
+          result = await uploadImageFile(fd);
+        }
+
         if (result.error) {
           showFeedback("error", result.error);
         } else if (result.url) {
@@ -67,7 +80,7 @@ export default function ImagePicker({
         }
       });
     },
-    [onChange]
+    [onChange, useSupabase]
   );
 
   // ── Fetch a remote URL and re-upload ──────────────────────────────────────

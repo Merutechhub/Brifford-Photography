@@ -44,3 +44,12 @@ export async function deleteProduct(id: string) {
   revalidatePath("/store");
   return { success: true };
 }
+
+export async function clearAllProducts() {
+  const supabase = await createClient();
+  const { error } = await supabase.from("products").delete().neq("id", "");
+  if (error) return { error: formatError(error) };
+  revalidatePath("/admin/store");
+  revalidatePath("/store");
+  return { success: true };
+}

@@ -49,6 +49,44 @@ export async function uploadImageFile(formData: FormData): Promise<{ url?: strin
 }
 
 /**
+ * Generate a signed upload URL for direct browser → Supabase Storage uploads.
+ * The browser uploads the file directly, bypassing the serverless function body size limit.
+ */
+export async function getSignedUploadUrl(
+  fileName: string,
+  contentType: string
+): Promise<{ signedUrl?: string; path?: string; publicUrl?: string; error?: string }> {
+  try {
+    if (!ALLOWED_TYPES.includes(contentType)) {
+      return { error: `File type not allowed. Accepted: JPG, PNG, WEBP, GIF, SVG.` };
+    }
+
+    const ext = fileName.split(".").pop() ?? "jpg";
+    const path = `uploads/${randomName(ext)}`;
+
+    const supabase = await createServiceClient();
+
+    const { data, error } = await supabase.storage
+      .from(BUCKET)
+      .createSignedUploadUrl(path);
+
+    if (error) return { error: formatError(error) };
+
+    const { data: urlData } = supabase.storage.from(BUCKET).getPublicUrl(path);
+
+    return {
+      signedUrl: data.signedUrl,
+      path: data.path,
+      publicUrl: urlData.publicUrl,
+    };
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error("[getSignedUploadUrl] Error:", msg);
+    return { error: `Failed to create upload URL: ${msg}` };
+  }
+}
+
+/**
  * Fetch a remote image URL and re-upload it to Supabase Storage.
  * Useful when a user drags an image from the web (browser gives a URL, not a file).
  */

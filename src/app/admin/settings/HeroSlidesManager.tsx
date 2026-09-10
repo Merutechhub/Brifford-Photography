@@ -183,6 +183,7 @@ export default function HeroSlidesManager({ initialSlides }: HeroSlidesManagerPr
             value={form.image_url}
             onChange={(url) => setForm((f) => ({ ...f, image_url: url }))}
             aspectRatio="aspect-video"
+            useSupabase
           />
           <div className="grid grid-cols-2 gap-4">
             <div>
