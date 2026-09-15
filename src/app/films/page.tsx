@@ -4,8 +4,25 @@ import Image from "next/image";
 import { Play, Film, Clock, Bell } from "lucide-react";
 import { motion } from "framer-motion";
 import FilmsClient from "./FilmsClient";
+import JsonLd from "@/components/seo/JsonLd";
+import type { Metadata } from "next";
 
-export const revalidate = 60; // revalidate every minute
+export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Cinematic Films — Wedding & Documentary Film Production | Brifford Media Kenya",
+  description:
+    "Award-winning cinematic film production in Kenya. Brifford Media creates breathtaking wedding films, documentaries, and fashion films across Meru, Nairobi, and beyond.",
+  alternates: { canonical: "https://briffordmedia.co.ke/films" },
+  openGraph: {
+    title: "Cinematic Films | Brifford Media Kenya",
+    description:
+      "4K cinematic wedding films, documentaries, and fashion films by Brifford Media — Kenya’s premier film production studio.",
+    url: "https://briffordmedia.co.ke/films",
+    type: "website",
+    images: [{ url: "/og-default.jpg", width: 1200, height: 630 }],
+  },
+};
 
 export default async function FilmsPage() {
   const { data: films } = await getFilms({ published: true });

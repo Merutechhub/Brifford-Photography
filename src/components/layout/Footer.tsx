@@ -113,16 +113,16 @@ export default async function Footer() {
             <h4 className="label-caps mb-6">Services</h4>
             <ul className="space-y-3">
               {[
-                "Wedding Photography",
-                "Corporate Events",
-                "Fashion & Editorial",
-                "Cinematic Films",
-                "Drone Photography",
-                "Product Photography",
+                { label: "Wedding Photography", href: "/services/wedding-photography" },
+                { label: "Corporate Photography", href: "/services/corporate-photography" },
+                { label: "Fashion & Editorial", href: "/services/fashion-photography" },
+                { label: "Cinematic Films", href: "/services/film-production" },
+                { label: "Drone Photography", href: "/services/drone-photography" },
+                { label: "Event Photography", href: "/services/event-photography" },
               ].map((service) => (
-                <li key={service}>
-                  <Link href="/portfolio" className="text-brand-text-secondary text-sm hover:text-gold transition-colors duration-300">
-                    {service}
+                <li key={service.label}>
+                  <Link href={service.href} className="text-brand-text-secondary text-sm hover:text-gold transition-colors duration-300">
+                    {service.label}
                   </Link>
                 </li>
               ))}

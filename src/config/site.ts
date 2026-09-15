@@ -5,11 +5,28 @@ export const siteConfig = {
   company: "Brifford Media Company Ltd.",
   tagline: "Capturing Moments. Creating Memories.",
   description:
-    "Premium photography and film production in Kenya. Specializing in weddings, corporate events, fashion, and cinematic films.",
-  url: "https://briffordphotography.com",
-  email: "hello@briffordphotography.com",
+    "Award-winning photography & cinematic film production in Meru and Nairobi, Kenya. Specialising in weddings, corporate events, fashion, portraits, drone, and documentary films.",
+  // ── Production URL ───────────────────────────────────────────────────────
+  url: "https://briffordmedia.co.ke",
+  email: "hello@briffordmedia.co.ke",
   phone: "+254 700 000 000",
-  location: "Nairobi, Kenya",
+  // ── Locations (Meru = primary, Nairobi = secondary) ──────────────────────
+  location: "Meru & Nairobi, Kenya",
+  address: {
+    primary: {
+      city: "Meru",
+      region: "Meru County",
+      country: "Kenya",
+      countryCode: "KE",
+    },
+    secondary: {
+      city: "Nairobi",
+      region: "Nairobi County",
+      country: "Kenya",
+      countryCode: "KE",
+    },
+  },
+  // ── Social profiles (used in sameAs JSON-LD) ─────────────────────────────
   socials: {
     instagram: "https://instagram.com/briffordphotography",
     facebook: "https://facebook.com/briffordphotography",
@@ -22,12 +39,32 @@ export const siteConfig = {
     saturday: "9:00 AM - 4:00 PM",
     sunday: "By Appointment",
   },
+  // ── Business metadata ─────────────────────────────────────────────────────
+  businessType: "ProfessionalService",
+  priceRange: "KES 15,000 – KES 250,000",
+  foundingYear: 2018,
+  // ── Keyword themes for JSON-LD ────────────────────────────────────────────
+  keywords: [
+    "wedding photographer Meru",
+    "wedding photographer Nairobi",
+    "photographer Kenya",
+    "corporate photographer Nairobi",
+    "fashion photographer Kenya",
+    "drone photography Kenya",
+    "cinematic wedding films Kenya",
+    "portrait photographer Meru",
+    "event photographer Kenya",
+    "Brifford Media",
+    "Brifford Photography",
+  ],
 };
 
 export const navigation: NavItem[] = [
   { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Films", href: "/films" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Store", href: "/store" },
   { label: "About", href: "/about" },
   { label: "Testimonials", href: "/testimonials" },
